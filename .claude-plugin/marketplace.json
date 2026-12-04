@@ -1,0 +1,12 @@
+{
+  "name": "gaeddeok",
+  "owner": { "name": "cbs9799" },
+  "plugins": [
+    {
+      "name": "gaeddeok",
+      "source": "./",
+      "description": "개떡같이 말해도 찰떡같이 알아먹는다. 두서없는 생각을 기획 브리프 또는 LLM 프롬프트로 정리한다.",
+      "version": "0.3.0"
+    }
+  ]
+}

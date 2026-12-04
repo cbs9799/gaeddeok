@@ -2,6 +2,17 @@
 
 개떡같이 말해도 찰떡같이 알아먹는다. 두서없는 아이디어를 정리해주는 플러그인.
 
+## 설치
+
+Claude Code에서:
+
+```
+/plugin marketplace add cbs9799/gaeddeok
+/plugin install gaeddeok@gaeddeok
+```
+
+업데이트: `/plugin marketplace update gaeddeok`
+
 ## 두 가지 모드
 
 | 명령 | 하는 일 | 출력 대상 |
@@ -21,6 +32,10 @@
 ## 스킬 조합 (prompt 모드, v0.2.0~)
 
 프롬프트 대상이 Claude(Code/Cowork/claude.ai)면, 실행 환경에 설치된 스킬 목록에서 작업 단계(계획→구현→검증→배포)에 맞는 스킬을 1~4개 골라 `[Skill plan]` 섹션으로 프롬프트에 넣는다. ChatGPT 등 외부 LLM 대상이면 생략. 목록에 없는 스킬은 지어내지 않는다.
+
+## 디자인 스킬 선택 (v0.3.0~)
+
+디자인 작업이면 사용자 의도(시안·구현·리뷰·에셋 등)를 먼저 파악하고, 설치된 모든 디자인 스킬 설명을 비교해 1개 또는 단계별 여러 개를 고른다. **디자인 시안 단계는 반드시 `oil-ui`.**
 
 ## 공통 원칙
 
