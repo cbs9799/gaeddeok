@@ -38,6 +38,35 @@ If the target is Claude (Claude Code / Cowork / claude.ai), look at the **availa
 - **Skip mode/meta skills** (output-style modes, loop/schedule, gaeddeok itself) unless the dump actually asks for them.
 - **State the handoff**: what each step produces for the next one.
 
+#### Design skills: intent first, then one or several
+Covers **every installed design skill** (names with design / ui / taste / oil / impeccable / figma / brand / banner / slides etc.).
+1. **Read the user's design intent first** — what do they actually want out of this step? Drafts/시안 to choose from, a finished build, a review, assets, tokens, Figma, slides?
+2. **Then read the description of every design skill in your list** and judge each by what it delivers, its target surface (marketing web, app/dashboard, native, component, Figma, slides/brand), and its stated limits ("not for…", "defers to…").
+3. **Choose one or several.** One skill if it covers the intent. Several when the intent spans distinct phases (e.g. drafts → build → review), each skill owning its own phase. Never stack two skills doing the same job in the same phase.
+
+**Rule: design drafts (디자인 시안, 시안 뽑기, mockups, direction options, "몇 가지 안") → always `oil-ui`** for the draft step, even if another skill also fits. Other skills may follow it for build/review.
+
+Typical fit (only if present in your list; descriptions win over this table, except the 시안 rule above):
+
+| Task | Best fit |
+| --- | --- |
+| **Design drafts / 시안**, compare 2–3 visual directions side by side, DESIGN.md conflicts, screenshot-based polish of web/app/dashboard/component | `oil-ui` (mandatory for 시안) |
+| Full design/redesign/critique/audit/polish/animate of a frontend, incl. native iOS/Android screens or a DESIGN.md | `impeccable` |
+| Company / product / landing website that must not look "AI-made" | `design-taste-frontend` |
+| Quick, distinctive aesthetic direction for new UI | `frontend-design:frontend-design` |
+| Data lookup: palettes, font pairings, UX rules, stack-specific (e.g. SwiftUI) guidance | `ui-ux-pro-max` |
+| Calm editorial / warm monochrome look | `minimalist-ui` |
+| shadcn/ui + Tailwind component implementation | `ui-styling` |
+| Tokens / design system | `design-system` or `design:design-system` |
+| Logo, CIP, icons, banners, social images | `design` / `banner-design` |
+| Presentations | `slides` |
+| Figma read/write | `figma:*` (with its mandatory prerequisite) |
+| Review only | `design:design-critique`, `design:accessibility-review` |
+
+Small, fully specified edits (change copy, swap a color) → no design skill. If a project CLAUDE.md names a design skill, follow it. In the assumptions, state in one line the design intent you read and why the chosen design skill(s) fit it.
+
+Example multi-skill plan: "시안 3개 뽑고 고른 걸로 만들어줘" → 1. `oil-ui` (시안 3개 비교) → 2. `design-taste-frontend` or `impeccable` (선택안 구현) → 3. `design:accessibility-review`.
+
 ### 4. Build the prompt
 Assemble a single clean prompt using this structure (omit any part that doesn't apply — don't pad):
 
@@ -127,7 +156,7 @@ Cleaned prompt:
 작업: 우리 서비스의 랜딩 페이지를 만든다. 히어로–기능 소개–CTA 구성.
 
 스킬 플랜 (순서대로 사용):
-1. /frontend-design:frontend-design — 디자인 방향을 정하고 페이지 구현 → 완성된 페이지 코드
+1. /design-taste-frontend — 랜딩 페이지 디자인 방향을 정하고 구현 → 완성된 페이지 코드
 2. /design:accessibility-review — 1의 결과를 WCAG 2.1 AA 기준으로 점검하고 지적 사항 수정
 3. /code-review — 최종 diff의 버그 검토
 
@@ -136,6 +165,7 @@ Cleaned prompt:
 ```
 What I assumed:
 - 대상 = Claude Code (네가 말함) → 설치된 스킬로 플랜 구성.
+- 디자인 스킬 = design-taste-frontend (회사 랜딩페이지 전용; 방향 비교가 필요했으면 oil-ui).
 - 섹션 구성 = 히어로/기능/CTA (일반적인 랜딩 구조).
 - 다른 환경에 붙여넣으면 스킬 이름이 다를 수 있음.
 
